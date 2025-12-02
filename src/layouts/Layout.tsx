@@ -1,7 +1,12 @@
-
+import { Outlet } from "react-router-dom"
 
 export default function Layout() {
   return (
-    <div>Desde Layout</div>
+    <>
+     <div>Desde Layout</div>
+
+     <Outlet />
+    </>
+   
   )
 }
