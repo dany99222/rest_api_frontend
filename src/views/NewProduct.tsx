@@ -5,6 +5,7 @@ import {
   type ActionFunctionArgs,
 } from "react-router-dom";
 import ErrorMesage from "../components/ErrorMesage";
+import { addProduct } from "../services/ProductService";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export async function action({ request }: ActionFunctionArgs) {
@@ -18,6 +19,7 @@ export async function action({ request }: ActionFunctionArgs) {
   if (error.length) {
     return error;
   }
+  addProduct(data)
 
   return {};
 }
