@@ -1,7 +1,13 @@
-import { Link, Form, useActionData } from "react-router-dom";
+import {
+  Link,
+  Form,
+  useActionData,
+  type ActionFunctionArgs,
+} from "react-router-dom";
+import ErrorMesage from "../components/ErrorMesage";
 
 // eslint-disable-next-line react-refresh/only-export-components
-export async function action({ request }) {
+export async function action({ request }: ActionFunctionArgs) {
   //Recuperar los datos de los campos que ingreso el usuario
   const data = Object.fromEntries(await request.formData());
 
@@ -17,22 +23,23 @@ export async function action({ request }) {
 }
 
 export default function NewProduct() {
+  const error = useActionData() as string;
 
-  const error = useActionData()
-  console.log(error)
   return (
     <>
-      <div className="flex justify-between">
+      <div className="flex flex-col md:flex-row justify-between ">
         <h2 className="text-4xl font-black text-slate-500">
           Registrar Producto
         </h2>
         <Link
           to="/"
-          className="rounded bg-blue-700 p-3 text-md font-bold text-white shadow-sm hover:bg-blue-600 duration-300"
+          className="w-1/2 mt-5 md:mt-0  sm:w-auto rounded bg-blue-700 p-3 text-md font-bold text-white shadow-sm hover:bg-blue-600 duration-300"
         >
           Volver
         </Link>
       </div>
+
+      {error && <ErrorMesage>{error}</ErrorMesage>}
 
       <Form className="mt-10" method="POST">
         <div className="mb-4">
