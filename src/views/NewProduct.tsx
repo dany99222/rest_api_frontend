@@ -1,12 +1,25 @@
-import { Link, Form } from "react-router-dom";
+import { Link, Form, useActionData } from "react-router-dom";
 
 // eslint-disable-next-line react-refresh/only-export-components
-export async function action() {
-  console.log('hola')
-  return {}
+export async function action({ request }) {
+  //Recuperar los datos de los campos que ingreso el usuario
+  const data = Object.fromEntries(await request.formData());
+
+  let error = "";
+  if (Object.values(data).includes("")) {
+    error = "Todos los campos son obligatorios";
+  }
+  if (error.length) {
+    return error;
+  }
+
+  return {};
 }
 
 export default function NewProduct() {
+
+  const error = useActionData()
+  console.log(error)
   return (
     <>
       <div className="flex justify-between">
@@ -21,7 +34,7 @@ export default function NewProduct() {
         </Link>
       </div>
 
-      <Form className="mt-10" method="POST" >
+      <Form className="mt-10" method="POST">
         <div className="mb-4">
           <label className="text-gray-800" htmlFor="name">
             Nombre Producto:
