@@ -3,6 +3,7 @@ import {
   Form,
   useActionData,
   type ActionFunctionArgs,
+  redirect,
 } from "react-router-dom";
 import ErrorMesage from "../components/ErrorMesage";
 import { addProduct } from "../services/ProductService";
@@ -19,9 +20,10 @@ export async function action({ request }: ActionFunctionArgs) {
   if (error.length) {
     return error;
   }
-  addProduct(data)
+  await addProduct(data);
 
-  return {};
+  // Redireccionamos a la pagina principal 
+  return redirect("/");
 }
 
 export default function NewProduct() {
