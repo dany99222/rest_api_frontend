@@ -1,5 +1,10 @@
 import { safeParse } from "valibot";
-import { DraftProductSchema, ProductsSchema } from "../types";
+import {
+  DraftProductSchema,
+  productSchema,
+  ProductsSchema,
+  type Product,
+} from "../types";
 import axios from "axios";
 
 type ProductData = {
@@ -35,15 +40,34 @@ export async function getProducts() {
     const url = `${import.meta.env.VITE_API_URL}/api/products`;
     const { data } = await axios(url);
     const result = safeParse(ProductsSchema, data.data);
-    console.log(result);
-    
-    if(result.success){
-      return result.output
-    }else{
-      throw new Error('Hubo un error')
-    }
 
+    if (result.success) {
+      return result.output;
+    } else {
+      throw new Error("Hubo un error");
+    }
   } catch (error) {
     console.log(error);
   }
+}
+
+export async function getProductsById(id: Product["id"]) {
+  try {
+    const url = `${import.meta.env.VITE_API_URL}/api/products/${id}`;
+    const { data } = await axios(url);
+    const result = safeParse(productSchema, data.data);
+
+    if (result.success) {
+      return result.output;
+    } else {
+      throw new Error("Hubo un error");
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function updateProduct(data: ProductData, id: Product["id"]) {
+  console.log(data);
+  console.log(id);
 }

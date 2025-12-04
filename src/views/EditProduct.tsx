@@ -5,19 +5,25 @@ import {
   type ActionFunctionArgs,
   redirect,
   type LoaderFunctionArgs,
+  useLoaderData,
 } from "react-router-dom";
 import ErrorMesage from "../components/ErrorMesage";
-import { addProduct } from "../services/ProductService";
+import { getProductsById, updateProduct } from "../services/ProductService";
+import type { Product } from "../types";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export async function loader({ params }: LoaderFunctionArgs) {
-  console.log(params.id);
-
-  return {};
+  if (params.id !== undefined) {
+    const product = await getProductsById(+params.id);
+    if (!product) {
+      return redirect("/");
+    }
+    return product;
+  }
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export async function action({ request }: ActionFunctionArgs) {
+export async function action({ request, params }: ActionFunctionArgs) {
   //Recuperar los datos de los campos que ingreso el usuario
   const data = Object.fromEntries(await request.formData());
 
@@ -28,13 +34,17 @@ export async function action({ request }: ActionFunctionArgs) {
   if (error.length) {
     return error;
   }
-  await addProduct(data);
 
-  // Redireccionamos a la pagina principal
-  return redirect("/");
+  if (params.id !== undefined) {
+    await updateProduct(data, +params.id);
+
+    // Redireccionamos a la pagina principal
+    return redirect("/");
+  }
 }
 
 export default function EditProduct() {
+  const product = useLoaderData() as Product;
   const error = useActionData() as string;
 
   return (
@@ -62,6 +72,7 @@ export default function EditProduct() {
             className="mt-2 block w-full p-3 bg-gray-50"
             placeholder="Nombre del Producto"
             name="name"
+            defaultValue={product.name}
           />
         </div>
         <div className="mb-4">
@@ -74,6 +85,7 @@ export default function EditProduct() {
             className="mt-2 block w-full p-3 bg-gray-50"
             placeholder="Precio Producto. ej. 200, 300"
             name="price"
+            defaultValue={product.price}
           />
         </div>
         <input
