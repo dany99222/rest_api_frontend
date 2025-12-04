@@ -4,9 +4,17 @@ import {
   useActionData,
   type ActionFunctionArgs,
   redirect,
+  type LoaderFunctionArgs,
 } from "react-router-dom";
 import ErrorMesage from "../components/ErrorMesage";
 import { addProduct } from "../services/ProductService";
+
+// eslint-disable-next-line react-refresh/only-export-components
+export async function loader({ params }: LoaderFunctionArgs) {
+  console.log(params.id);
+
+  return {};
+}
 
 // eslint-disable-next-line react-refresh/only-export-components
 export async function action({ request }: ActionFunctionArgs) {
@@ -22,7 +30,7 @@ export async function action({ request }: ActionFunctionArgs) {
   }
   await addProduct(data);
 
-  // Redireccionamos a la pagina principal 
+  // Redireccionamos a la pagina principal
   return redirect("/");
 }
 
@@ -32,9 +40,7 @@ export default function EditProduct() {
   return (
     <>
       <div className="flex flex-col md:flex-row justify-between ">
-        <h2 className="text-4xl font-black text-slate-500">
-          Editar Producto
-        </h2>
+        <h2 className="text-4xl font-black text-slate-500">Editar Producto</h2>
         <Link
           to="/"
           className="w-1/2 mt-5 md:mt-0  sm:w-auto rounded bg-blue-700 p-3 text-md font-bold text-white shadow-sm hover:bg-blue-600 duration-300"
