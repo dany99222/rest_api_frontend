@@ -6,6 +6,7 @@ import EditProduct, {
   loader as editLoaderProduct,
   action as editProdctAction,
 } from "./views/EditProduct";
+import { action as deleteProductAction } from "./components/ProductDetails";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ export const router = createBrowserRouter([
         loader: editLoaderProduct,
         action: editProdctAction
       },
+      {
+        path: "productos/:id/eliminar",
+        action: deleteProductAction
+      }
     ],
   },
 ]);
