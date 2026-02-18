@@ -5,13 +5,13 @@ export default function Layout() {
     <>
       <header className="bg-blue-900">
         <div className="mx-auto max-w-7xl py-10">
-          <h1 className="text-4xl font-extrabold text-white">
+          <h1 className="text-4xl font-extrabold text-white text-center">
             Administrador de Productos
           </h1>
         </div>
       </header>
 
-      <main className="mt-11 mx-auto max-w-7xl shadow-lg p-10 bg-white">
+      <main className="mt-11 mx-auto max-w-4xl shadow-lg p-10 bg-white">
         <Outlet />
       </main>
     </>
